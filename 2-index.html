@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0a0b" />
+<title>برومبت — من طلب عشوائي لبرومبت جاهز</title>
+<style>
+:root{
+  --bg:#0a0a0b; --card:#141416; --card2:#1b1b1f; --line:#2b2b30;
+  --ink:#f4efe7; --muted:#a49e95; --red:#e0243a; --red-soft:#2a1216;
+  --ok:#3ddc84; --r:16px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  padding:calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:640px;margin:0 auto}
+header.top{display:flex;align-items:center;gap:10px;margin:4px 0 18px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--red);display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;flex:none}
+.brand{font-weight:800;font-size:18px;letter-spacing:.2px}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);line-height:1.4}
+h1{font-size:22px;line-height:1.45;margin:0 0 6px;font-weight:800}
+h2{font-size:16px;margin:0 0 8px;font-weight:700}
+p.lead{color:var(--muted);margin:0 0 16px;font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:0 0 12px}
+textarea,input[type=text]{
+  width:100%;background:var(--card2);border:1px solid var(--line);color:var(--ink);
+  border-radius:12px;padding:12px 13px;font:inherit;font-size:16px;line-height:1.7;resize:vertical;
+}
+textarea{min-height:118px}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--red);background:#1f1f24}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:13px 18px;font-weight:700}
+.btn{background:var(--red);color:#fff;width:100%;font-size:16px;box-shadow:0 6px 18px rgba(224,36,58,.22)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.soft{background:var(--card2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.row .badge{flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  background:var(--card2);border:1px solid var(--line);color:var(--ink);
+  border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:600;line-height:1.3;
+}
+.chip.on{background:var(--red-soft);border-color:var(--red);color:#ffd9de}
+.chip.tap{border-style:dashed}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.hint{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.field{margin:0 0 16px}
+.field:last-child{margin-bottom:0}
+.label{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.label .num{width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;display:grid;place-items:center;flex:none}
+.summary{display:flex;flex-wrap:wrap;gap:7px}
+.summary .chip{font-size:12.5px;padding:6px 11px;background:#101012}
+.summary .chip b{font-weight:700;color:var(--ink)}
+.summary .chip span{color:var(--muted);font-weight:500}
+.promptbox{
+  background:#0d0d0f;border:1px solid var(--line);border-radius:14px;padding:14px;
+  white-space:pre-wrap;word-wrap:break-word;font-size:14.5px;line-height:1.85;
+  overflow:visible;
+}
+.promptbox[dir=ltr]{text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.75}
+.badge{display:inline-block;background:var(--red-soft);color:#ffb3bd;border:1px solid #4a1a22;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.badge.grey{background:#17171a;color:var(--muted);border-color:var(--line)}
+.note{background:#17171a;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted);margin:0 0 12px}
+.note b{color:var(--ink)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:640px;margin:0 auto;
+  background:linear-gradient(to top,var(--bg) 68%,rgba(10,10,11,.92) 88%,rgba(10,10,11,0));
+  padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#fff;color:#111;font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;
+  transition:.22s ease;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.4)
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:60}
+.sheet.open{display:flex}
+.sheet .inner{background:var(--card);border-top-left-radius:20px;border-top-right-radius:20px;width:100%;max-width:640px;margin:0 auto;padding:18px 16px calc(22px + env(safe-area-inset-bottom));border:1px solid var(--line)}
+.sheet h3{margin:0 0 12px;font-size:16px}
+footer.foot{color:#5f5a54;font-size:11.5px;text-align:center;margin:22px 0 96px;line-height:1.8}
+#screen-questions,#screen-result,#screen-edit{padding-bottom:150px}
+#screen-questions .card:last-of-type,#screen-result .card:last-of-type{margin-bottom:0}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">ب</div>
+    <div class="brand">برومبت<small>من طلب عشوائي… لبرومبت جاهز للنسخ</small></div>
+  </header>
+
+  <section id="screen-input">
+    <h1>اكتب طلبك زي ما هو</h1>
+    <p class="lead">بالعامية أو بالإنجليزي، عشوائي ومش مرتب. هسألك بس على اللي ناقص، وأطلعلك برومبت واحد جاهز.</p>
+    <div class="card">
+      <textarea id="rough" placeholder="مثال: عايز بوست عن ماتش الأهلي"></textarea>
+      <p class="hint">لو عايز تعدّل برومبت قديم، اكتبه من الأول وسيب الباقي عليّا — أو كمّل من آخر برومبت محفوظ تحت.</p>
+    </div>
+    <div class="card" id="resumeCard" hidden>
+      <div class="label"><span class="num">↺</span>آخر برومبت محفوظ</div>
+      <p class="small muted" id="resumeText" style="margin:0 0 10px"></p>
+      <div class="row">
+        <button class="btn soft" id="resumeBtn">كمّل عليه</button>
+        <button class="btn ghost" id="clearBtn">امسحه</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">أمثلة سريعة</div>
+      <div class="chips" id="examples"></div>
+    </div>
+    <div class="sticky"><button class="btn" id="toQuestions">كمّل</button></div>
+  </section>
+
+  <section id="screen-questions" hidden>
+    <h1>أسئلة ناقصة</h1>
+    <p class="lead">سألتك على اللي مكنتش أقدر أستنتجه من كلامك بس. اللي فهمته موجود فوق — دوس عليه لو غلط.</p>
+    <div class="card" id="summaryCard">
+      <div class="label">اللي فهمته من طلبك</div>
+      <div class="summary" id="summary"></div>
+    </div>
+    <div id="questions"></div>
+    <div class="sticky">
+      <div class="row">
+        <button class="btn ghost" id="backToInput" style="flex:.6">رجوع</button>
+        <button class="btn" id="toResult" style="flex:2">طلّع البرومبت</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-result" hidden>
+    <div class="row" style="align-items:center;margin:0 0 10px">
+      <h1 style="margin:0;flex:1">البرومبت جاهز</h1>
+      <span class="badge" id="versionBadge">نسخة 1</span>
+    </div>
+    <div id="resultNotes"></div>
+    <div class="card" style="padding:10px">
+      <div class="promptbox" id="promptOut" dir="rtl"></div>
+    </div>
+    <div class="sticky">
+      <button class="btn" id="copyBtn">انسخ البرومبت</button>
+      <div class="row" style="margin-top:8px">
+        <button class="btn soft" id="editBtn">عدّل عليه</button>
+        <button class="btn ghost" id="restartBtn">طلب جديد</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-edit" hidden>
+    <h1>عدّل على نفس البرومبت</h1>
+    <p class="lead">التعديل بيمشي على نفس البرومبت، مش بيبدأ من الأول.</p>
+    <div class="card">
+      <div class="label">تعديلات سريعة</div>
+      <div class="chips" id="quickEdits"></div>
+    </div>
+    <div class="card">
+      <div class="label">عايز تعدل إيه بالتحديد؟</div>
+      <textarea id="editNote" placeholder="مثال: خلي العنوان أقوى، وشيل أي إيموجي" style="min-height:84px"></textarea>
+    </div>
+    <div class="card" id="editPromptCard">
+      <div class="label">البرومبت الحالي</div>
+      <div class="promptbox" id="editPromptOut" style="max-height:40vh;overflow:auto"></div>
+    </div>
+    <div class="sticky">
+      <button class="btn" id="applyEdit">طبّق التعديل</button>
+      <div class="row" style="margin-top:8px">
+        <button class="btn ghost" id="undoEdit">رجّع النسخة اللي قبل</button>
+        <button class="btn ghost" id="cancelEdit">إلغاء</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    بيشتغل من غير إنترنت ومن غير أي مفتاح API — كل حاجة جوه المتصفح.
+  </footer>
+</div>
+<div id="toast"></div>
+<div class="sheet" id="sheet"><div class="inner"><h3 id="sheetTitle"></h3><div class="chips" id="sheetOpts"></div></div></div>
+<script>
+'use strict';
+
+/* ---------- data ---------- */
+
+var TOOLS = [
+  { id: 'chatgpt',  name: 'ChatGPT',            kind: 'text',  en: false },
+  { id: 'claude',   name: 'Claude',             kind: 'text',  en: false },
+  { id: 'gemini',   name: 'Gemini',             kind: 'text',  en: false },
+  { id: 'midjourney', name: 'Midjourney',       kind: 'image', en: true  },
+  { id: 'dalle',    name: 'صور ChatGPT / DALL·E', kind: 'image', en: true },
+  { id: 'firefly',  name: 'Adobe Firefly',      kind: 'image', en: true  },
+  { id: 'runway',   name: 'Runway',             kind: 'video', en: true  },
+  { id: 'sora',     name: 'Sora / Veo',         kind: 'video', en: true  },
+  { id: 'kling',    name: 'Kling / PixVerse',   kind: 'video', en: true  },
+  { id: 'cursor',   name: 'Claude Code / Cursor', kind: 'code', en: false },
+  { id: 'sheets',   name: 'Excel / Google Sheets', kind: 'data', en: false },
+  { id: 'other',    name: 'أداة تانية',          kind: 'text',  en: false }
+];
+
+var KIND_DEFAULT_TOOL = { text: 'chatgpt', image: 'midjourney', video: 'runway', code: 'cursor', data: 'sheets' };
+
+var AUDIENCES = [
+  { id: 'varo',     ar: 'متابعين صفحة ڤارو على فيسبوك (جمهور كورة مصري)',
+                    en: 'football fans following the VARO Facebook page (Egyptian audience)' },
+  { id: 'client',   ar: 'عميل بشتغل له',
+                    en: 'a paying client' },
+  { id: 'project',  ar: 'مشروعي الشخصي',
+                    en: 'my own project' },
+  { id: 'study',    ar: 'مذاكرة أو شغل دراسي',
+                    en: 'study or coursework' },
+  { id: 'personal', ar: 'استخدام شخصي (أنا بس)',
+                    en: 'personal use, just for me' }
+];
+
+var TONES = [
+  { id: 'msa',       ar: 'فصحى مباشرة',       en: 'direct Modern Standard Arabic' },
+  { id: 'egy',       ar: 'عامية مصرية',        en: 'Egyptian colloquial' },
+  { id: 'formal',    ar: 'رسمي',              en: 'formal' },
+  { id: 'friendly',  ar: 'ودّي',              en: 'friendly' },
+  { id: 'witty',     ar: 'ساخر خفيف',          en: 'lightly witty' }
+];
+
+var LENGTHS = [
+  { id: 'short',  ar: 'قصير (٤٠–٦٠ كلمة)',  en: 'short (40-60 words)',  var: '٨–١٠ ثواني', ven: '8-10 seconds' },
+  { id: 'medium', ar: 'متوسط (٨٠–١٢٠ كلمة)', en: 'medium (80-120 words)', var: '١٥–٢٠ ثانية', ven: '15-20 seconds' },
+  { id: 'long',   ar: 'طويل ومفصّل',         en: 'long and detailed',     var: '٣٠–٤٥ ثانية', ven: '30-45 seconds' }
+];
+
+var ASPECTS = [
+  { id: '1:1',  ar: 'مربع 1:1',        en: '1:1 square' },
+  { id: '4:5',  ar: 'بوست 4:5',        en: '4:5 portrait post' },
+  { id: '9:16', ar: 'ستوري/ريل 9:16',  en: '9:16 vertical (story/reel)' },
+  { id: '16:9', ar: 'أفقي 16:9',       en: '16:9 landscape' }
+];
+
+var TOOL_HINTS = [
+  [/midjourney|ميدجورني|ميدجورنى/, 'midjourney'],
+  [/dall[\s·-]?e|دالي|صور\s*chatgpt/, 'dalle'],
+  [/firefly|فايرفلاي/, 'firefly'],
+  [/runway|رانوي/, 'runway'],
+  [/sora|سورا|veo|فيو\b/, 'sora'],
+  [/kling|كلينج|pixverse|بيكسفيرس/, 'kling'],
+  [/claude\s*code|cursor|كورسر/, 'cursor'],
+  [/chatgpt|شات\s*جي\s*بي\s*تي|جي\s*بي\s*تي/, 'chatgpt'],
+  [/claude|كلود/, 'claude'],
+  [/gemini|جيميناي|جيميني/, 'gemini'],
+  [/excel|اكسل|إكسل|شيت|sheets|جوجل\s*شيت/, 'sheets']
+];
+
+var KIND_WEIGHTS = {
+  text: [[/كابشن/, 3], [/بوست/, 2], [/منشور/, 2], [/مقال/, 2], [/رسالة/, 2], [/ايميل|إيميل/, 2], [/خبر/, 1], [/نص/, 1], [/خطة/, 1]],
+  image: [[/صورة|صوره/, 3], [/تصميم/, 3], [/بوستر|بوسطر/, 3], [/لوجو/, 3], [/كارت/, 2], [/غلاف|كوفر/, 2], [/خلفية/, 2], [/ايقونة|أيقونة/, 2]],
+  video: [[/فيديو/, 3], [/مونتاج/, 3], [/ريل|ريلز/, 2], [/ستوري|ستوريز/, 2], [/كليب/, 2], [/انيميشن|أنيميشن/, 2]],
+  code: [[/كود/, 3], [/برمجة/, 3], [/api/, 3], [/بوت/, 2], [/سكربت/, 2], [/موقع/, 2], [/ابليكيشن|أبليكيشن|تطبيق/, 2], [/function/, 2], [/bug/, 2]],
+  data: [[/بيانات/, 3], [/احصائيات|إحصائيات/, 3], [/اكسيل|إكسيل|excel/, 3], [/data/, 3], [/جدول/, 2], [/تحليل/, 2], [/dashboard/, 2]]
+};
+
+var KIND_ORDER = ['image', 'video', 'code', 'data', 'text'];
+
+var DELIVERABLES = [
+  [/كابشن/, 'كابشن', 'caption'],
+  [/بوست/, 'بوست', 'social post'],
+  [/منشور/, 'منشور', 'social post'],
+  [/مقال/, 'مقال', 'article'],
+  [/خبر/, 'خبر', 'news post'],
+  [/ايميل|إيميل/, 'إيميل', 'email'],
+  [/رسالة/, 'رسالة', 'message'],
+  [/خطة/, 'خطة', 'plan']
+];
+
+var MEDIA_WORDS = '(صورة|صوره|تصميم|بوستر|ريل|فيديو|ستوري|كليب|بوست|منشور|كابشن|مقال|خبر|سكربت|برومبت|prompt)';
+
+var AUDIENCE_HINTS = [
+  [/صفحة|الصفحة|فارو|ڤارو|varo|متابعين|فانز|جمهور/i, 'varo'],
+  [/عميل|كلينت|شغل|شركة|براند|client/i, 'client'],
+  [/مشروعي|مشروعى|ابليكيشن|أبليكيشن|موقعي/i, 'project'],
+  [/مذاكرة|دراسة|جامعة|كورس|امتحان|study/i, 'study'],
+  [/لنفسي|لنفسى|شخصي|personal/i, 'personal']
+];
+
+var TONE_HINTS = [
+  [/فصحى|فصيح|بالعربي الفصيح/, 'msa'],
+  [/عامي|عامية|بلدي|بالبلدي|مصري خالص/, 'egy'],
+  [/رسمي|رسمية|formal/, 'formal'],
+  [/ودي|ودّي|لطيف|friendly/, 'friendly'],
+  [/ساخر|كوميدي|هزار|ضحك|witty/, 'witty']
+];
+
+var LENGTH_HINTS = [
+  [/قصير|قصيرة|مختصر|سريع|short|brief|سطرين|سطر واحد/, 'short'],
+  [/طويل|طويلة|مفصل|مفصّل|بالتفصيل|long|detailed|صفحة كاملة/, 'long']
+];
+
+var ASPECT_HINTS = [
+  [/ستوري|ستوريز|ريل|ريلز|تيك\s*توك|شورت|story|reel|9:16|طولي/, '9:16'],
+  [/بوست|منشور|فيد|4:5/, '4:5'],
+  [/غلاف|بانر|كوفر|cover|banner|16:9|يوتيوب/, '16:9'],
+  [/لوجو|ايقونة|أيقونة|logo|icon|1:1|مربع/, '1:1']
+];
+
+var EXAMPLES = [
+  'عايز بوست عن ماتش الأهلي',
+  'برومبت لصورة لاعب بيسجل هدف بليل',
+  'سكريبت بوت تليجرام يبعت نتايج الماتشات',
+  'تحليل بيانات مبيعات في شيت',
+  'كابشن ريل عن هدف صلاح'
+];
+
+/* ---------- helpers ---------- */
+
+function norm(s) {
+  return String(s || '')
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/[إأآا]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function hasArabic(s) { return /[\u0600-\u06FF]/.test(String(s || '')); }
+
+function wordCount(s) { return String(s || '').trim().split(/\s+/).filter(Boolean).length; }
+
+function findBy(list, id) {
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+
+function toolById(id) { return findBy(TOOLS, id) || TOOLS[0]; }
+
+function stripIntent(s) {
+  var out = String(s || '').trim();
+  var rx = /^(عايز|عاوز|محتاج|ممكن|لو\s*سمحت|اعمل|اعملي|اعملى|اكتب|اكتبلي|اكتب\s*لي|سوي|سويلي|عامل|عامللي|مطلوب|ابعتلي|قولي|اقترح|هاتلي|دلوقتي)\s+/;
+  var guard = 0;
+  while (rx.test(out) && guard++ < 6) out = out.replace(rx, '');
+  return out.trim();
+}
+
+function cleanSubject(s) {
+  var out = stripIntent(s);
+  out = out.replace(/^(برومبت|prompt)\s*/i, '');
+  var media = MEDIA_WORDS;
+  var i, before;
+  for (i = 0; i < 5; i++) {
+    before = out;
+    out = out.replace(new RegExp('^ل(?=' + media + ')'), '');
+    out = out.replace(new RegExp('^(عن|في|بخصوص)\\s+'), '');
+    out = out.replace(new RegExp('^' + media + '\\s*'), '');
+    if (out === before) break;
+  }
+  for (i = 0; i < 5; i++) {
+    before = out;
+    out = out.replace(/\s+(بالعامية|بالفصحى|بالعربي|بالانجليزي|بالانجليزى|ومختصر|مختصر|وقصير|قصير|طويل|ومفصل|مفصل|وسريع|سريع|بسرعة)$/g, '');
+    if (out === before) break;
+  }
+  return out.trim() || stripIntent(s);
+}
+
+/* ---------- detection ---------- */
+
+function detect(rough) {
+  var raw = String(rough || '');
+  var t = norm(raw).toLowerCase();
+  var out = { tool: null, kind: null, audience: null, tone: null, length: null, aspect: null, lang: null, forbidden: '' };
+  var i;
+
+  for (i = 0; i < TOOL_HINTS.length; i++) {
+    if (TOOL_HINTS[i][0].test(raw) || TOOL_HINTS[i][0].test(t)) { out.tool = TOOL_HINTS[i][1]; break; }
+  }
+  if (out.tool) out.kind = toolById(out.tool).kind;
+
+  if (!out.kind) {
+    var best = 0, bestKind = null;
+    for (var k = 0; k < KIND_ORDER.length; k++) {
+      var kindId = KIND_ORDER[k], score = 0, rules = KIND_WEIGHTS[kindId];
+      for (i = 0; i < rules.length; i++) if (rules[i][0].test(raw)) score += rules[i][1];
+      if (score > best) { best = score; bestKind = kindId; }
+    }
+    out.kind = bestKind;
+  }
+  if (!out.tool && out.kind) out.tool = KIND_DEFAULT_TOOL[out.kind];
+
+  for (i = 0; i < AUDIENCE_HINTS.length; i++) {
+    if (AUDIENCE_HINTS[i][0].test(raw)) { out.audience = AUDIENCE_HINTS[i][1]; break; }
+  }
+  for (i = 0; i < TONE_HINTS.length; i++) {
+    if (TONE_HINTS[i][0].test(raw)) { out.tone = TONE_HINTS[i][1]; break; }
+  }
+  for (i = 0; i < LENGTH_HINTS.length; i++) {
+    if (LENGTH_HINTS[i][0].test(raw)) { out.length = LENGTH_HINTS[i][1]; break; }
+  }
+  for (i = 0; i < ASPECT_HINTS.length; i++) {
+    if (ASPECT_HINTS[i][0].test(raw)) { out.aspect = ASPECT_HINTS[i][1]; break; }
+  }
+
+  if (/بالانجليزي|بالانجليزى|in\s+english|english\s+prompt/i.test(raw)) out.lang = 'en';
+  else if (/بالعربي|بالعربى|in\s+arabic|عربي\s*فصحى/i.test(raw)) out.lang = 'ar';
+
+  var dur = raw.match(/(\d{1,3})\s*(ثانية|ثواني|ثانيه|sec|seconds?)/);
+  if (dur) out.duration = parseInt(dur[1], 10);
+
+  var fb = raw.match(/(?:من\s*غير|بدون|ممنوع|بلاش)\s+([^.,،\n]{2,60})/);
+  if (fb) out.forbidden = fb[0].trim();
+
+  for (i = 0; i < DELIVERABLES.length; i++) {
+    if (DELIVERABLES[i][0].test(raw)) { out.deliverable = DELIVERABLES[i][1]; out.deliverableEn = DELIVERABLES[i][2]; break; }
+  }
+  out.subject = cleanSubject(raw);
+  return out;
+}
+
+function pickLang(tool, detected, override) {
+  if (override) return override;
+  if (detected) return detected;
+  return tool.en ? 'en' : (hasArabic(override || '') ? 'ar' : 'ar');
+}
+
+function defaultLangFor(toolId, rough) {
+  var tool = toolById(toolId);
+  if (tool.en) return 'en';
+  return hasArabic(rough) || !rough ? 'ar' : 'en';
+}
+
+/* ---------- prompt assembly ---------- */
+
+var LABELS = {
+  ar: { role: 'الدور', ctx: 'السياق', task: 'المهمة', fmt: 'الصيغة', cons: 'القيود', ex: 'مثال', ok: 'معيار النجاح' },
+  en: { role: 'ROLE', ctx: 'CONTEXT', task: 'TASK', fmt: 'FORMAT', cons: 'CONSTRAINTS', ex: 'EXAMPLE', ok: 'SUCCESS CRITERIA' }
+};
+
+function audText(state, lang) {
+  if (state.audienceCustom) return state.audienceCustom;
+  var a = findBy(AUDIENCES, state.audience);
+  return a ? a[lang] : (lang === 'ar' ? 'جمهور عام' : 'a general audience');
+}
+
+function toneText(state, lang) {
+  var t = findBy(TONES, state.tone);
+  return t ? t[lang] : (lang === 'ar' ? 'واضح ومباشر' : 'clear and direct');
+}
+
+function lenText(state, lang) {
+  var l = findBy(LENGTHS, state.length);
+  if (!l) return lang === 'ar' ? 'حسب ما الطلب محتاج' : 'as long as the task needs';
+  if (state.kind === 'video') {
+    if (state.duration) return (lang === 'ar' ? 'مدة ' : 'duration ') + state.duration + (lang === 'ar' ? ' ثانية' : ' seconds');
+    return (lang === 'ar' ? 'مدة ' : 'duration ') + l[lang === 'ar' ? 'var' : 'ven'];
+  }
+  return l[lang];
+}
+
+function aspText(state) {
+  var a = findBy(ASPECTS, state.aspect);
+  return a ? a.en : '1:1 square';
+}
+
+function wantsEmoji(rough) { return /ايموجي|إيموجي|emoji/i.test(String(rough || '')); }
+
+function extraLines(state, lang) {
+  if (!state.extra || !state.extra.length) return [];
+  return state.extra.map(function (x) {
+    return (lang === 'ar' ? 'تعديل مطلوب من المستخدم: ' : 'User revision to honour: ') + x;
+  });
+}
+
+function joinSections(sections) {
+  return sections.filter(function (s) { return s && s.body; })
+    .map(function (s) { return s.label + '\n' + s.body; })
+    .join('\n\n');
+}
+
+function bullets(arr) {
+  return arr.filter(Boolean).map(function (x) { return '- ' + x; }).join('\n');
+}
+
+function buildPrompt(state) {
+  var kind = state.kind || toolById(state.tool).kind;
+  if (kind === 'image') return buildImage(state);
+  if (kind === 'video') return buildVideo(state);
+  if (kind === 'code') return state.lang === 'en' ? buildCodeEn(state) : buildCodeAr(state);
+  if (kind === 'data') return state.lang === 'en' ? buildDataEn(state) : buildDataAr(state);
+  return state.lang === 'en' ? buildTextEn(state) : buildTextAr(state);
+}
+
+/* ----- text ----- */
+
+function buildTextAr(s) {
+  var L = LABELS.ar;
+  var subject = s.subject || s.rough;
+  var role = s.audience === 'varo'
+    ? 'أنت كاتب محتوى رياضي محترف بيكتب لمتابعين مصريين على فيسبوك. بتنقل الخبر في سطرين، وبتبعد عن المبالغة والكليشيهات، وبتعرف تفرّق بين معلومة مؤكدة وتقارير.'
+    : 'أنت كاتب محتوى محترف بيكتب بوضوح ومباشرة، وبتفهم مين اللي هيقرأ قبل ما تكتب أول سطر.';
+  var ctx = bullets([
+    'الطلب الأصلي: «' + s.rough + '»',
+    'الناتج رايح لمين: ' + audText(s, 'ar'),
+    'الأسلوب: ' + toneText(s, 'ar'),
+    'الطول: ' + lenText(s, 'ar'),
+    s.forbidden ? 'ممنوع: ' + s.forbidden : '',
+    'أي معلومة مش موجودة في الطلب (اسم، رقم، تاريخ) متخترعهاش — لو محتاجة، اكتب [محتاج تأكيد] في مكانها.'
+  ]);
+  var task = 'اكتب ' + (s.deliverable || 'النص المطلوب') + ' عن: ' + subject + '.\n'
+    + 'المطلوب نص واحد جاهز للاستخدام زي ما هو، مش خطة ولا اقتراحات ولا كذا نسخة.\n'
+    + 'كل جملة لازم تكون عن ' + subject + ' تحديدًا؛ أي جملة تنفع تتحط في موضوع تاني، اكتبها من الأول.';
+  var fmt = bullets([
+    'أول ٨ كلمات فيها المعلومة الأساسية نفسها، وبعدها التفصيلة.',
+    'سطور قصيرة، فقرة أو فقرتين بالكتير.',
+    'هاشتاجات ٣ بالكتير، ولو مش ليها لازمة سيبها.'
+  ]);
+  var cons = bullets([
+    'ممنوع أي تمهيد: مفيش «في إطار»، «شهدت»، «في ليلة لا تُنسى»، «لا يمكن وصف».',
+    'ممنوع الكليشيهات والأوصاف العامة اللي تنفع في أي موضوع.',
+    'ممنوع أي رقم أو اسم مش موجود في الطلب أو مش مؤكد.',
+    wantsEmoji(s.rough) ? 'الإيموجي مسموح بس قليل (٢ بالكتير) وبعيد عن أول سطر.' : 'ممنوع إيموجي.',
+    s.forbidden || ''
+  ].concat(extraLines(s, 'ar')));
+  var sections = [
+    { label: L.role, body: role },
+    { label: L.ctx, body: ctx },
+    { label: L.task, body: task },
+    { label: L.fmt, body: fmt },
+    { label: L.cons, body: cons }
+  ];
+  if (s.exampleOn) {
+    sections.push({ label: L.ex, body: 'الشكل المطلوب (مش للنشر):\n«' + subject + ': الخبر في سطر واحد. التفصيلة اللي تفرق في السطر اللي بعده. اللي جاي بعد كده في سطر أخير.»\nمفيش سطر تمهيدي قبل الخبر.' });
+  }
+  sections.push({ label: L.ok, body: 'اللي يقرأ أول سطرين يعرف الموضوع والأرقام ومين المقصود بالظبط، ومفيش جملة واحدة تنفع في موضوع تاني.' });
+  return joinSections(sections);
+}
+
+function buildTextEn(s) {
+  var L = LABELS.en;
+  var subject = s.subject || s.rough;
+  var sections = [
+    { label: L.role, body: 'You are a professional content writer. You write plainly and directly, you know who is reading before you write the first line, and you avoid hype.' },
+    { label: L.ctx, body: bullets([
+      'Original request: "' + s.rough + '"',
+      'Reader: ' + audText(s, 'en'),
+      'Tone: ' + toneText(s, 'en'),
+      'Length: ' + lenText(s, 'en'),
+      s.forbidden ? 'Forbidden: ' + s.forbidden : '',
+      'Never invent a name, number or date that is not in the request. If one is missing, write [needs confirmation] in its place.'
+    ]) },
+    { label: L.task, body: 'Write a ' + (s.deliverableEn || 'finished piece') + ' about: ' + subject + '.\n'
+      + 'Output one finished piece that can be used as-is, not a plan, not options, not several drafts.\n'
+      + 'Every sentence must be about ' + subject + ' specifically. If a sentence could sit in any other piece, rewrite it.' },
+    { label: L.fmt, body: bullets([
+      'The first 8 words carry the actual information, then the detail.',
+      'Short lines. One or two paragraphs at most.',
+      'Hashtags: three at most, and only if they add something.'
+    ]) },
+    { label: L.cons, body: bullets([
+      'No warm-up: no "in a night to remember", no "it is worth noting", no "in today\'s fast-paced world".',
+      'No clichés and no generic claims that fit any topic.',
+      'No number or name that is not in the request or verified.',
+      wantsEmoji(s.rough) ? 'Emoji allowed sparingly: two at most, never in the first line.' : 'No emoji.',
+      s.forbidden || ''
+    ].concat(extraLines(s, 'en'))) }
+  ];
+  if (s.exampleOn) {
+    sections.push({ label: L.ex, body: 'Shape to match (not for publishing):\n"' + subject + ': the news in one line. The detail that matters in the next. What happens next in the last."\nNo opening line before the news.' });
+  }
+  sections.push({ label: L.ok, body: 'A reader knows the subject, the numbers and who is meant after two lines, and not one sentence could be reused for a different story.' });
+  return joinSections(sections);
+}
+
+/* ----- image ----- */
+
+function buildImage(s) {
+  var L = LABELS.en;
+  var hasScene = !!(s.sceneEn && s.sceneEn.trim());
+  var scene = hasScene ? s.sceneEn.trim() : '[scene line in English — replace this]';
+  var sections = [
+    { label: L.role, body: 'You are a prompt engineer for image-generation models. You write one self-contained image prompt that produces a specific picture, not a stock-looking one.' },
+    { label: L.ctx, body: bullets([
+      'Brief as written by the user: "' + s.rough + '"',
+      'The picture is for: ' + audText(s, 'en'),
+      'Aspect ratio: ' + aspText(s),
+      'Scene to render: ' + scene
+    ]) },
+    { label: L.task, body: hasScene
+      ? 'Write ONE image prompt for this scene: ' + scene + '.\nOne subject, one moment, one clear composition.'
+      : 'Write ONE image prompt for the scene in the brief above. The brief is in Arabic: describe that scene in English inside the prompt, keeping every detail it names.\nOne subject, one moment, one clear composition.' },
+    { label: L.fmt, body: 'A single paragraph of 45-80 words in this order: subject and action, setting, composition and camera angle, lens and depth of field, lighting and direction, colour palette, rendering style.\nThen one final line exactly: "No text, no watermark, no logos."' },
+    { label: L.cons, body: bullets([
+      'One scene only: no collage, no split frames, no before/after.',
+      'No text inside the image unless the brief asks for it.',
+      'No real club crests, brand logos, or a real person\'s likeness.',
+      'No keyword stacking: every word must change the picture.',
+      'Kill the stock look by naming the lens, the light direction and the mood.',
+      s.forbidden || ''
+    ].concat(extraLines(s, 'en'))) }
+  ];
+  if (s.exampleOn) {
+    sections.push({ label: L.ex, body: 'Shape to match:\n"A lone striker in a red kit, mid-celebration, shot from grass level, floodlights flaring behind him, 85mm lens, shallow depth of field, cool night shadows with warm rim light, cinematic sports photography."\nNo text, no watermark, no logos.' });
+  }
+  sections.push({ label: L.ok, body: 'Two different people reading this prompt picture the same scene, and the result could not be mistaken for a generic stock image.' });
+  return joinSections(sections);
+}
+
+/* ----- video ----- */
+
+function buildVideo(s) {
+  var L = LABELS.en;
+  var hasScene = !!(s.sceneEn && s.sceneEn.trim());
+  var scene = hasScene ? s.sceneEn.trim() : '[scene line in English — replace this]';
+  var dur = lenText(s, 'en').replace(/^duration /, '');
+  var sections = [
+    { label: L.role, body: 'You are a prompt engineer for video-generation models. You write shot-by-shot prompts that produce one continuous, believable scene.' },
+    { label: L.ctx, body: bullets([
+      'Brief as written by the user: "' + s.rough + '"',
+      'The video is for: ' + audText(s, 'en'),
+      'Aspect ratio: ' + aspText(s),
+      'Target duration: ' + dur,
+      'Scene to shoot: ' + scene
+    ]) },
+    { label: L.task, body: hasScene
+      ? 'Write ONE video prompt for: ' + scene + '.\nDescribe it as a short shot list that reads as one continuous scene.'
+      : 'Write ONE video prompt for the scene in the brief above. The brief is in Arabic: describe that scene in English inside the prompt, keeping every detail it names.\nDescribe it as a short shot list that reads as one continuous scene.' },
+    { label: L.fmt, body: 'Three or four numbered shots. For each: framing, what happens, camera movement, light. Same subject, same clothes, same place in every shot.\nClose with one line: duration, aspect ratio, and "no on-screen text, no logos, no music".' },
+    { label: L.cons, body: bullets([
+      'Camera moves slow and motivated; no whip pans, no random zooms.',
+      'One location, one continuous time of day.',
+      'No faces morphing between shots, no extra limbs, no crowds turning into mush.',
+      'No real club crests, brand logos, or a real person\'s likeness.',
+      s.forbidden || ''
+    ].concat(extraLines(s, 'en'))) }
+  ];
+  if (s.exampleOn) {
+    sections.push({ label: L.ex, body: 'Shape to match:\n"1. Wide, night stadium, the striker walks from the tunnel into the light, slow dolly forward. 2. Medium, he stops, breathes, floodlights behind him, static camera. 3. Close, boots on grass, shallow focus, hand-held drift."\n10 seconds, 9:16, no on-screen text, no logos, no music.' });
+  }
+  sections.push({ label: L.ok, body: 'The shots read as one continuous scene, and a video model could film it without asking what happens next.' });
+  return joinSections(sections);
+}
+
+/* ----- code ----- */
+
+function buildCodeAr(s) {
+  var L = LABELS.ar;
+  var sections = [
+    { label: L.role, body: 'أنت مهندس برمجيات بتكتب كود بسيط ومقروء، وبتحل المشكلة زي ما هي من غير تعقيد زيادة.' },
+    { label: L.ctx, body: bullets([
+      'الطلب الأصلي: «' + s.rough + '»',
+      'اللي هيستخدمه: ' + audText(s, 'ar'),
+      'لو لغة أو إصدار أو مكتبة مش محددة في الطلب، اختار الأكثر شيوعًا واكتب اختيارك في سطر واحد قبل الكود.',
+      s.forbidden ? 'ممنوع: ' + s.forbidden : ''
+    ]) },
+    { label: L.task, body: 'اكتب الكود المطلوب: ' + (s.subject || s.rough) + '.\nكود كامل جاهز للتشغيل، مش شرح ولا هيكل فاضي.' },
+    { label: L.fmt, body: 'ملف واحد لو ممكن.\nالكود الأول، وبعده ٣ سطور بالكتير: إزاي تشغله، وإيه الافتراضات اللي مشيت عليها.' },
+    { label: L.cons, body: bullets([
+      'مفيش TODO ولا pseudo-code ولا أجزاء ناقصة.',
+      'تعامل مع الأخطاء والحالات الفارغة والمدخلات الغلط.',
+      'مفيش تعليقات بتشرح الواضح، ومفيش مكتبة مش مطلوبة.',
+      'مفيش كود ميت ولا تجهيزات لميزات مش متطلوبة.'
+    ].concat(extraLines(s, 'ar'))) }
+  ];
+  if (s.exampleOn) {
+    sections.push({ label: L.ex, body: 'الشكل: الاستيراد، الثوابت، دالة واحدة لكل مسؤولية، نقطة تشغيل في الآخر، وبعدها سطرين عن التشغيل.' });
+  }
+  sections.push({ label: L.ok, body: 'الكود يشتغل زي ما هو من غير تعديل، وكل افتراض مكتوب في سطر واحد.' });
+  return joinSections(sections);
+}
+
+function buildCodeEn(s) {
+  var L = LABELS.en;
+  var sections = [
+    { label: L.role, body: 'You are a software engineer who writes simple, readable, production-shaped code and solves the problem as stated without extra machinery.' },
+    { label: L.ctx, body: bullets([
+      'Original request: "' + s.rough + '"',
+      'Who uses it: ' + audText(s, 'en'),
+      'If the language, version or library is not stated, pick the most common choice and say so in one line before the code.',
+      s.forbidden ? 'Forbidden: ' + s.forbidden : ''
+    ]) },
+    { label: L.task, body: 'Write the code for: ' + (s.subject || s.rough) + '.\nComplete, runnable code, not an explanation and not a skeleton.' },
+    { label: L.fmt, body: 'One file if possible.\nCode first, then at most three lines: how to run it, and the assumptions you made.' },
+    { label: L.cons, body: bullets([
+      'No TODOs, no pseudo-code, no missing parts.',
+      'Handle errors, empty states and bad input.',
+      'No comments that restate the obvious, no unrequested dependencies.',
+      'No dead code and no scaffolding for features nobody asked for.'
+    ].concat(extraLines(s, 'en'))) }
+  ];
+  if (s.exampleOn) {
+    sections.push({ label: L.ex, body: 'Shape: imports, constants, one function per responsibility, an entry point at the end, then two lines on how to run it.' });
+  }
+  sections.push({ label: L.ok, body: 'The code runs as-is without edits, and every assumption is stated in one line.' });
+  return joinSections(sections);
+}
+
+/* ----- data ----- */
+
+function buildDataAr(s) {
+  var L = LABELS.ar;
+  var sections = [
+    { label: L.role, body: 'أنت محلل بيانات بتحوّل سؤال عشوائي لتحليل واضح، وكل رقم فيه تقدر ترجع لمصدره أو لطريقة حسابه.' },
+    { label: L.ctx, body: bullets([
+      'الطلب الأصلي: «' + s.rough + '»',
+      'اللي هيقرأ التحليل: ' + audText(s, 'ar'),
+      s.forbidden ? 'ممنوع: ' + s.forbidden : '',
+      'لو البيانات مش موجودة أو ناقصة، قول كده صريح بدل ما تكمل بافتراضات مخفية.'
+    ]) },
+    { label: L.task, body: 'حلّل: ' + (s.subject || s.rough) + '.\nالتحليل مبني على البيانات اللي هتوصلك، ولو مفيش بيانات قلّي إيه اللي محتاجه بالظبط.' },
+    { label: L.fmt, body: 'جدول بأعمدة مسماة، وبعده سطر لكل عمود: إزاي اتحسب.\nوبعده خلاصة ٣ سطور: أهم رقم، وأهم استثناء، والخطوة الجاية.' },
+    { label: L.cons, body: bullets([
+      'مفيش أرقام مخترعة ولا تقديرات من غير مصدر.',
+      'وضّح المعادلات والفلاتر والفترة الزمنية.',
+      'فرّق بين رقم مؤكد ورقم تقديري.',
+      'مفيش حشو ولا شرح لمفاهيم أساسية.'
+    ].concat(extraLines(s, 'ar'))) }
+  ];
+  if (s.exampleOn) {
+    sections.push({ label: L.ex, body: 'الشكل: جدول (البند | القيمة | التغيير | المصدر)، وبعده سطر لكل عمود، وبعده الخلاصة.' });
+  }
+  sections.push({ label: L.ok, body: 'كل رقم في الجدول تقدر ترجع لمصدره أو لطريقة حسابه، والخلاصة تقول قرار واحد واضح.' });
+  return joinSections(sections);
+}
+
+function buildDataEn(s) {
+  var L = LABELS.en;
+  var sections = [
+    { label: L.role, body: 'You are a data analyst who turns a loose question into a clear analysis where every number can be traced to its source or its calculation.' },
+    { label: L.ctx, body: bullets([
+      'Original request: "' + s.rough + '"',
+      'Who reads it: ' + audText(s, 'en'),
+      s.forbidden ? 'Forbidden: ' + s.forbidden : '',
+      'If the data is missing or incomplete, say so plainly instead of proceeding on hidden assumptions.'
+    ]) },
+    { label: L.task, body: 'Analyse: ' + (s.subject || s.rough) + '.\nBase the analysis on the data you are given; if there is none, state exactly what you need.' },
+    { label: L.fmt, body: 'A table with named columns, then one line per column on how it was calculated.\nThen a three-line summary: the headline number, the main exception, the next step.' },
+    { label: L.cons, body: bullets([
+      'No invented numbers and no estimates without a source.',
+      'State formulas, filters and the time window.',
+      'Separate confirmed figures from estimates.',
+      'No padding and no explaining basic concepts.'
+    ].concat(extraLines(s, 'en'))) }
+  ];
+  if (s.exampleOn) {
+    sections.push({ label: L.ex, body: 'Shape: table (item | value | change | source), then one line per column, then the summary.' });
+  }
+  sections.push({ label: L.ok, body: 'Every number traces to its source or its calculation, and the summary states one clear decision.' });
+  return joinSections(sections);
+}
+
+/* ---------- state + ui ---------- */
+
+var STORE_KEY = 'promptbuilder.v2';
+
+var S = {
+  rough: '', subject: '', tool: null, kind: null,
+  audience: null, audienceCustom: '', tone: null, length: null,
+  aspect: null, lang: 'ar', forbidden: '', sceneEn: '',
+  deliverable: '', deliverableEn: '', duration: null,
+  extra: [], exampleOn: null, version: 1, prompt: '', history: []
+};
+
+function $(id) { return document.getElementById(id); }
+
+function show(name) {
+  ['input', 'questions', 'result', 'edit'].forEach(function (n) {
+    var el = $('screen-' + n);
+    if (el) el.hidden = (n !== name);
+  });
+  window.scrollTo(0, 0);
+}
+
+function toast(msg) {
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { t.classList.remove('show'); }, 1600);
+}
+
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {}
+}
+
+function load() {
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return null;
+    var o = JSON.parse(raw);
+    return o && o.prompt ? o : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- examples ---------- */
+
+function renderExamples() {
+  var box = $('examples');
+  box.innerHTML = '';
+  EXAMPLES.forEach(function (ex) {
+    var b = document.createElement('button');
+    b.className = 'chip';
+    b.type = 'button';
+    b.textContent = ex;
+    b.addEventListener('click', function () {
+      $('rough').value = ex;
+      $('rough').focus();
+    });
+    box.appendChild(b);
+  });
+}
+
+/* ---------- questions ---------- */
+
+function chip(label, on, fn, extraClass) {
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip' + (on ? ' on' : '') + (extraClass ? ' ' + extraClass : '');
+  b.textContent = label;
+  b.addEventListener('click', fn);
+  return b;
+}
+
+function toolLabel() {
+  if (!S.tool) return null;
+  return toolById(S.tool).name;
+}
+
+function renderSummary() {
+  var box = $('summary');
+  box.innerHTML = '';
+  var items = [];
+  if (S.tool) items.push(['tool', 'الأداة', toolById(S.tool).name]);
+  if (S.audience || S.audienceCustom) items.push(['audience', 'الجمهور', S.audienceCustom || findBy(AUDIENCES, S.audience).ar]);
+  if (S.tone) items.push(['tone', 'الأسلوب', findBy(TONES, S.tone).ar]);
+  if (S.length) items.push(['length', 'الطول', findBy(LENGTHS, S.length).ar.split(' (')[0]]);
+  if (S.aspect && (S.kind === 'image' || S.kind === 'video')) items.push(['aspect', 'المقاس', findBy(ASPECTS, S.aspect).ar]);
+  if (S.kind !== 'image' && S.kind !== 'video') items.push(['lang', 'اللغة', S.lang === 'ar' ? 'عربي' : 'إنجليزي']);
+
+  if (!items.length) {
+    box.innerHTML = '<span class="tag">لسه مفيش حاجة واضحة — جاوب على اللي تحت.</span>';
+    return;
+  }
+  items.forEach(function (it) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.innerHTML = '<span>' + it[1] + ': </span><b>' + escapeHtml(it[2]) + '</b>';
+    b.addEventListener('click', function () { openSheet(it[0]); });
+    box.appendChild(b);
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+function questionCard(num, title, opts, field) {
+  var card = document.createElement('div');
+  card.className = 'card';
+  var head = document.createElement('div');
+  head.className = 'label';
+  head.innerHTML = '<span class="num">' + num + '</span>' + title;
+  card.appendChild(head);
+  var row = document.createElement('div');
+  row.className = 'chips';
+  opts.forEach(function (o) {
+    row.appendChild(chip(o.label, S[field] === o.value, function () {
+      S[field] = o.value;
+      if (field === 'tool') S.kind = toolById(o.value).kind;
+      renderQuestions();
+      renderSummary();
+    }));
+  });
+  card.appendChild(row);
+  return card;
+}
+
+function renderQuestions() {
+  var box = $('questions');
+  box.innerHTML = '';
+  var n = 0;
+
+  if (!S.tool) {
+    n++;
+    box.appendChild(questionCard(n, 'البرومبت لأي أداة؟', TOOLS.map(function (t) {
+      return { label: t.name, value: t.id };
+    }), 'tool'));
+  }
+  if (!S.audience && !S.audienceCustom) {
+    n++;
+    var c = questionCard(n, 'الناتج رايح لمين؟ وإيه الهدف منه؟', AUDIENCES.map(function (a) {
+      return { label: a.ar, value: a.id };
+    }), 'audience');
+    var custom = document.createElement('div');
+    custom.style.marginTop = '10px';
+    var inp = document.createElement('input');
+    inp.type = 'text';
+    inp.placeholder = 'أو اكتب الجمهور بنفسك';
+    inp.value = S.audienceCustom || '';
+    inp.addEventListener('input', function () { S.audienceCustom = inp.value.trim(); });
+    custom.appendChild(inp);
+    c.appendChild(custom);
+    box.appendChild(c);
+  }
+  if (!S.tone) {
+    n++;
+    box.appendChild(questionCard(n, 'الأسلوب يكون إيه؟', TONES.map(function (t) {
+      return { label: t.ar, value: t.id };
+    }), 'tone'));
+  }
+  if (!S.length && S.kind !== 'image') {
+    n++;
+    box.appendChild(questionCard(n, 'الطول؟', LENGTHS.map(function (l) {
+      return { label: l.ar, value: l.id };
+    }), 'length'));
+  }
+  if ((S.kind === 'image' || S.kind === 'video') && !S.aspect) {
+    n++;
+    box.appendChild(questionCard(n, 'المقاس؟', ASPECTS.map(function (a) {
+      return { label: a.ar, value: a.id };
+    }), 'aspect'));
+  }
+
+  if (n === 0) {
+    var ok = document.createElement('div');
+    ok.className = 'card';
+    ok.innerHTML = '<div class="label">مفيش أسئلة</div><p class="small muted" style="margin:0">كل اللي محتاجه كان واضح من كلامك. دوس «طلّع البرومبت».</p>';
+    box.appendChild(ok);
+  }
+}
+
+/* ---------- sheet ---------- */
+
+function openSheet(field) {
+  var opts = [];
+  var title = '';
+  if (field === 'tool') { title = 'الأداة'; opts = TOOLS.map(function (t) { return { label: t.name, value: t.id }; }); }
+  if (field === 'audience') { title = 'الجمهور'; opts = AUDIENCES.map(function (a) { return { label: a.ar, value: a.id }; }); }
+  if (field === 'tone') { title = 'الأسلوب'; opts = TONES.map(function (t) { return { label: t.ar, value: t.id }; }); }
+  if (field === 'length') { title = 'الطول'; opts = LENGTHS.map(function (l) { return { label: l.ar, value: l.id }; }); }
+  if (field === 'aspect') { title = 'المقاس'; opts = ASPECTS.map(function (a) { return { label: a.ar, value: a.id }; }); }
+  if (field === 'lang') { title = 'اللغة'; opts = [{ label: 'عربي', value: 'ar' }, { label: 'إنجليزي', value: 'en' }]; }
+
+  $('sheetTitle').textContent = title;
+  var box = $('sheetOpts');
+  box.innerHTML = '';
+  opts.forEach(function (o) {
+    box.appendChild(chip(o.label, S[field] === o.value, function () {
+      S[field] = o.value;
+      if (field === 'tool') { S.kind = toolById(o.value).kind; S.lang = defaultLangFor(o.value, S.rough); }
+      if (field === 'audience') S.audienceCustom = '';
+      closeSheet();
+      renderSummary();
+      renderQuestions();
+      if (!$('screen-edit').hidden) renderEdit();
+    }));
+  });
+  $('sheet').classList.add('open');
+}
+
+function closeSheet() { $('sheet').classList.remove('open'); }
+
+/* ---------- generate ---------- */
+
+function isComplex(s) {
+  if (s.exampleOn === true || s.exampleOn === false) return s.exampleOn;
+  return wordCount(s.rough) >= 18 || s.kind === 'code' || s.kind === 'data' || s.length === 'long';
+}
+
+function generate() {
+  if (!S.tool) S.tool = 'chatgpt';
+  S.kind = toolById(S.tool).kind;
+  if (!S.audience && !S.audienceCustom) S.audience = 'personal';
+  if (!S.tone) S.tone = S.kind === 'text' && S.audience === 'varo' ? 'msa' : 'friendly';
+  if (!S.length) S.length = 'short';
+  if ((S.kind === 'image' || S.kind === 'video') && !S.aspect) S.aspect = '9:16';
+  S.lang = (S.kind === 'image' || S.kind === 'video') ? 'en' : (S.lang || 'ar');
+  S.subject = S.subject || stripIntent(S.rough);
+
+  var effective = Object.assign({}, S);
+  effective.exampleOn = isComplex(S);
+  S.prompt = buildPrompt(effective);
+  save();
+  renderResult();
+  show('result');
+}
+
+function renderResult() {
+  $('versionBadge').textContent = 'نسخة ' + S.version;
+  var out = $('promptOut');
+  out.textContent = S.prompt;
+  out.setAttribute('dir', S.lang === 'en' ? 'ltr' : 'rtl');
+
+  var notes = $('resultNotes');
+  notes.innerHTML = '';
+
+  if (S.lang === 'en' && S.kind !== 'text' && S.kind !== 'code' && S.kind !== 'data') {
+    notes.appendChild(noteEl('البرومبت بالإنجليزي', 'أدوات الصور والفيديو بتفهم الإنجليزي أدق، فبرومبتها بتطلع إنجليزي.'));
+  }
+  if ((S.kind === 'image' || S.kind === 'video') && !S.sceneEn) {
+    var n = document.createElement('div');
+    n.className = 'note';
+    n.innerHTML = '<b>سطر المشهد محتاج إنجليزي.</b> الكلام اللي بين أقواس في البرومبت هو وصف المشهد — اكتبه بالإنجليزي هنا وأنا أستبدله في نفس البرومبت.';
+    var inp = document.createElement('input');
+    inp.type = 'text';
+    inp.dir = 'ltr';
+    inp.placeholder = 'a striker in a red kit celebrating under floodlights';
+    inp.style.marginTop = '8px';
+    var btn = document.createElement('button');
+    btn.className = 'btn soft';
+    btn.style.marginTop = '8px';
+    btn.textContent = 'استبدل السطر';
+    btn.addEventListener('click', function () {
+      var v = inp.value.trim();
+      if (!v) { toast('اكتب وصف المشهد الأول'); return; }
+      S.sceneEn = v;
+      S.version += 1;
+      S.history.push(S.prompt);
+      S.prompt = buildPrompt(Object.assign({}, S, { exampleOn: isComplex(S) }));
+      save();
+      renderResult();
+      toast('اتعدّل');
+    });
+    n.appendChild(inp);
+    n.appendChild(btn);
+    notes.appendChild(n);
+  }
+}
+
+function noteEl(title, body) {
+  var d = document.createElement('div');
+  d.className = 'note';
+  d.innerHTML = '<b>' + escapeHtml(title) + '</b><br>' + escapeHtml(body);
+  return d;
+}
+
+/* ---------- copy ---------- */
+
+function copyPrompt() {
+  var txt = S.prompt || '';
+  if (!txt) return;
+  var done = function () { toast('اتنسخ — الصقه في الأداة'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done, function () { legacyCopy(txt, done); });
+  } else {
+    legacyCopy(txt, done);
+  }
+}
+
+function legacyCopy(txt, done) {
+  var ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, txt.length);
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  if (ok) done(); else toast('النسخ محتاج إذن من المتصفح');
+}
+
+/* ---------- edit ---------- */
+
+var QUICK = [
+  { id: 'shorter', label: 'أقصر' },
+  { id: 'longer', label: 'أطول' },
+  { id: 'formal', label: 'رسمي' },
+  { id: 'egy', label: 'عامية' },
+  { id: 'addExample', label: 'زوّد مثال' },
+  { id: 'noExample', label: 'شيل المثال' },
+  { id: 'switchLang', label: 'غيّر اللغة' },
+  { id: 'switchTool', label: 'غيّر الأداة' },
+  { id: 'switchAud', label: 'غيّر الجمهور' }
+];
+
+function renderEdit() {
+  var box = $('quickEdits');
+  box.innerHTML = '';
+  QUICK.forEach(function (q) {
+    if (q.id === 'switchLang' && (S.kind === 'image' || S.kind === 'video')) return;
+    box.appendChild(chip(q.label, false, function () { applyQuick(q.id); }));
+  });
+  var out = $('editPromptOut');
+  out.textContent = S.prompt;
+  out.setAttribute('dir', S.lang === 'en' ? 'ltr' : 'rtl');
+}
+
+function applyQuick(id) {
+  if (id === 'shorter') S.length = 'short';
+  if (id === 'longer') S.length = 'long';
+  if (id === 'formal') S.tone = 'formal';
+  if (id === 'egy') S.tone = 'egy';
+  if (id === 'addExample') S.exampleOn = true;
+  if (id === 'noExample') S.exampleOn = false;
+  if (id === 'switchLang') S.lang = S.lang === 'ar' ? 'en' : 'ar';
+  if (id === 'switchTool') { openSheet('tool'); return; }
+  if (id === 'switchAud') { openSheet('audience'); return; }
+  var preview = buildPrompt(Object.assign({}, S, { exampleOn: isComplex(S) }));
+  $('editPromptOut').textContent = preview;
+  $('editPromptOut').setAttribute('dir', S.lang === 'en' ? 'ltr' : 'rtl');
+  toast('هيتطبق لما تدوس «طبّق التعديل»');
+}
+
+function commitEdit() {
+  var note = ($('editNote').value || '').trim();
+  if (note) { S.extra.push(note); $('editNote').value = ''; }
+  S.history.push(S.prompt);
+  if (S.history.length > 12) S.history.shift();
+  S.version += 1;
+  S.prompt = buildPrompt(Object.assign({}, S, { exampleOn: isComplex(S) }));
+  save();
+  renderResult();
+  show('result');
+  toast('النسخة ' + S.version + ' جاهزة');
+}
+
+/* ---------- flow ---------- */
+
+function startQuestions() {
+  var rough = ($('rough').value || '').trim();
+  if (!rough) { toast('اكتب طلبك الأول'); $('rough').focus(); return; }
+  var d = detect(rough);
+  S.rough = rough;
+  S.subject = d.subject || rough;
+  S.tool = d.tool;
+  S.kind = d.kind || (d.tool ? toolById(d.tool).kind : null);
+  S.audience = d.audience;
+  S.audienceCustom = '';
+  S.tone = d.tone;
+  S.length = d.length;
+  S.aspect = (d.kind === 'image' || d.kind === 'video') ? d.aspect : null;
+  S.deliverable = d.deliverable || '';
+  S.duration = d.duration || null;
+  S.deliverableEn = d.deliverableEn || '';
+  S.forbidden = d.forbidden;
+  S.lang = d.lang || (S.tool ? defaultLangFor(S.tool, rough) : (hasArabic(rough) ? 'ar' : 'en'));
+  S.sceneEn = '';
+  S.extra = [];
+  S.exampleOn = null;
+  S.version = 1;
+  S.history = [];
+  renderSummary();
+  renderQuestions();
+  show('questions');
+}
+
+function restart() {
+  S = { rough: '', subject: '', tool: null, kind: null, audience: null, audienceCustom: '', tone: null,
+        length: null, aspect: null, lang: 'ar', forbidden: '', sceneEn: '', deliverable: '', deliverableEn: '',
+        extra: [], exampleOn: null, version: 1, prompt: '', history: [] };
+  $('rough').value = '';
+  $('resumeCard').hidden = true;
+  show('input');
+}
+
+function renderResume() {
+  var o = load();
+  if (!o) return;
+  $('resumeText').textContent = (o.rough || '').slice(0, 90);
+  $('resumeCard').hidden = false;
+  $('resumeBtn').onclick = function () {
+    S = o;
+    if (!S.history) S.history = [];
+    if (!S.extra) S.extra = [];
+    renderResult();
+    show('result');
+  };
+  $('clearBtn').onclick = function () {
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    $('resumeCard').hidden = true;
+    toast('اتمسح');
+  };
+}
+
+function init() {
+  renderExamples();
+  renderResume();
+
+  $('toQuestions').addEventListener('click', startQuestions);
+  $('backToInput').addEventListener('click', function () { show('input'); });
+  $('toResult').addEventListener('click', generate);
+  $('copyBtn').addEventListener('click', copyPrompt);
+  $('editBtn').addEventListener('click', function () { renderEdit(); show('edit'); });
+  $('restartBtn').addEventListener('click', restart);
+  $('applyEdit').addEventListener('click', commitEdit);
+  $('cancelEdit').addEventListener('click', function () { show('result'); });
+  $('undoEdit').addEventListener('click', function () {
+    if (!S.history.length) { toast('مفيش نسخة قديمة'); return; }
+    S.prompt = S.history.pop();
+    S.version = Math.max(1, S.version - 1);
+    save();
+    renderResult();
+    show('result');
+    toast('رجعت للنسخة ' + S.version);
+  });
+  $('sheet').addEventListener('click', function (e) { if (e.target === $('sheet')) closeSheet(); });
+  $('rough').addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') startQuestions();
+  });
+}
+
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('DOMContentLoaded', init);
+}
+if (typeof window !== 'undefined') {
+  window.PB = {
+    TOOLS: TOOLS, AUDIENCES: AUDIENCES, TONES: TONES, LENGTHS: LENGTHS,
+    detect: detect, buildPrompt: buildPrompt, state: S,
+    setState: function (o) { S = o; }, generate: generate, copyPrompt: copyPrompt
+  };
+}
+
+</script>
+</body>
+</html>
